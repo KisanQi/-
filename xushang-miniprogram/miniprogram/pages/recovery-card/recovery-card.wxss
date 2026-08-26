@@ -1,0 +1,74 @@
+.risk-line {
+  background: #f6efe3;
+  color: #7a5a30;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 26rpx;
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+}
+
+.action-card {
+  padding-top: 28rpx;
+}
+
+.action-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2c2416;
+  margin: 16rpx 0 12rpx;
+}
+
+.action-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #4a3f2e;
+  line-height: 1.7;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.meta-value {
+  color: #2c2416;
+  font-size: 26rpx;
+  text-align: right;
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.floor-hint {
+  display: block;
+  color: #8a7d68;
+  font-size: 24rpx;
+  margin: -8rpx 0 24rpx;
+}
+
+.secondary-row {
+  margin-top: 20rpx;
+}
+
+.not-today-link {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.custom-time-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.picker-box {
+  flex: 1;
+  text-align: center;
+}
+
+.reminder-note {
+  display: block;
+  margin: 32rpx 0;
+}

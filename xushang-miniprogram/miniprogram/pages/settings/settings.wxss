@@ -1,0 +1,26 @@
+.nickname-input {
+  text-align: left;
+}
+
+.privacy-line {
+  font-size: 26rpx;
+  color: #4a3f2e;
+  line-height: 1.8;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.danger-zone {
+  margin-top: 56rpx;
+  padding-bottom: 40rpx;
+}
+
+.danger-btn {
+  color: #c0392b;
+  border-color: #e6b8ae;
+}

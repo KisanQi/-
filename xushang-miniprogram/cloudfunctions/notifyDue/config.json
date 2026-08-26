@@ -1,0 +1,9 @@
+{
+  "triggers": [
+    {
+      "name": "checkDueActions",
+      "type": "timer",
+      "config": "0 */15 * * * * *"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<view class="container">
+  <text class="page-title">什么事情中断了？</text>
+  <text class="page-subtitle">不用写复盘，随便说说就好</text>
+
+  <view class="form-label">关联到哪个计划</view>
+  <view class="chip-row">
+    <view
+      wx:for="{{plans}}"
+      wx:key="_id"
+      class="chip {{selectedPlanId === item._id ? 'chip-selected' : ''}}"
+      data-id="{{item._id}}"
+      bindtap="onSelectPlan"
+    >{{item.title}}</view>
+    <view class="chip {{isNewPlan ? 'chip-selected' : ''}}" bindtap="onSelectNewPlan">＋ 新的计划</view>
+  </view>
+
+  <view wx:if="{{isNewPlan}}">
+    <view class="form-label">这属于哪一类</view>
+    <view class="chip-row">
+      <view
+        wx:for="{{categories}}"
+        wx:key="value"
+        class="chip {{selectedCategory === item.value ? 'chip-selected' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onSelectCategory"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="form-label" style="margin-top: 32rpx;">具体说说</view>
+  <textarea
+    class="textarea-box"
+    placeholder="例如：我原本准备每天写一小时，但已经三天没写了。"
+    maxlength="300"
+    value="{{description}}"
+    bindinput="onDescriptionInput"
+  />
+
+  <view class="form-label" style="margin-top: 32rpx;">大概中断多久了</view>
+  <view class="chip-row">
+    <view
+      wx:for="{{durations}}"
+      wx:key="value"
+      class="chip {{selectedDuration === item.value ? 'chip-selected' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onSelectDuration"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="form-label" style="margin-top: 32rpx;">你现在更接近哪种情况</view>
+  <view class="chip-row">
+    <view
+      wx:for="{{situations}}"
+      wx:key="value"
+      class="chip {{selectedSituation === item.value ? 'chip-selected' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onSelectSituation"
+    >{{item.label}}</view>
+  </view>
+  <input
+    wx:if="{{selectedSituation === 'other'}}"
+    class="textarea-box other-input"
+    placeholder="可以再说一句（选填）"
+    maxlength="100"
+    value="{{otherText}}"
+    bindinput="onOtherTextInput"
+  />
+
+  <view class="form-label" style="margin-top: 32rpx;">今天大概有多少空闲时间（选填）</view>
+  <view class="chip-row">
+    <view
+      wx:for="{{minutesOptions}}"
+      wx:key="index"
+      class="chip {{selectedMinutesIndex === index ? 'chip-selected' : ''}}"
+      data-index="{{index}}"
+      bindtap="onSelectMinutes"
+    >{{item.label}}</view>
+  </view>
+
+  <button
+    class="btn-primary submit-btn"
+    disabled="{{!canSubmit || submitting}}"
+    bindtap="onSubmit"
+  >生成我的恢复动作</button>
+</view>

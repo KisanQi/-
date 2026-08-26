@@ -1,0 +1,93 @@
+<view class="container" wx:if="{{!loading && !notFound}}">
+
+  <!-- 阶段一：恢复卡本身 -->
+  <block wx:if="{{stage === 'card'}}">
+    <view class="risk-line">
+      <text>{{riskBehaviorText}}</text>
+    </view>
+
+    <view class="card action-card">
+      <text class="section-title" style="margin-top:0;">你的最小恢复动作</text>
+      <text class="action-title">{{actionTitle}}</text>
+      <text class="action-desc">{{actionDescription}}</text>
+      <view class="divider"></view>
+      <view class="meta-row">
+        <text class="text-muted">完成标准</text>
+        <text class="meta-value">{{completionRule}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="text-muted">预计耗时</text>
+        <text class="meta-value">{{estimatedMinutes}} 分钟</text>
+      </view>
+    </view>
+
+    <text wx:if="{{floorMessage}}" class="floor-hint">{{floorMessage}}</text>
+
+    <button class="btn-primary" bindtap="onGoToTiming">就做这个</button>
+    <view class="btn-row secondary-row">
+      <button class="btn-secondary" disabled="{{adjusting || atFloor}}" bindtap="onShrink">再小一点</button>
+      <button class="btn-secondary" disabled="{{adjusting}}" bindtap="onSwap">换一个</button>
+    </view>
+    <view class="not-today-link" bindtap="onNotToday">
+      <text class="text-muted">今天不适合</text>
+    </view>
+  </block>
+
+  <!-- 阶段二：选择执行时间 -->
+  <block wx:if="{{stage === 'timing'}}">
+    <text class="page-title">什么时候做</text>
+    <text class="page-subtitle">{{actionTitle}} · {{estimatedMinutes}} 分钟</text>
+
+    <view class="chip-row">
+      <view
+        wx:for="{{timingOptions}}"
+        wx:key="value"
+        class="chip {{selectedTiming === item.value ? 'chip-selected' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onSelectTiming"
+      >{{item.label}}</view>
+    </view>
+
+    <view wx:if="{{selectedTiming === 'custom'}}" class="custom-time-row">
+      <picker mode="date" value="{{customDate}}" bindchange="onCustomDateChange">
+        <view class="picker-box">{{customDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" value="{{customTime}}" bindchange="onCustomTimeChange">
+        <view class="picker-box">{{customTime || '选择时间'}}</view>
+      </picker>
+    </view>
+
+    <text class="text-muted reminder-note">确认后，如果你愿意，我们会在到点时发一次提醒（需要微信订阅消息授权）。</text>
+
+    <button class="btn-primary" disabled="{{confirming}}" bindtap="onConfirmTiming">确认这个时间</button>
+    <view class="not-today-link" bindtap="onBackToCard">
+      <text class="text-muted">返回修改动作</text>
+    </view>
+  </block>
+
+  <!-- 阶段三：已安排 -->
+  <block wx:if="{{stage === 'scheduled'}}">
+    <view class="card">
+      <text class="section-title" style="margin-top:0;">已经安排好了</text>
+      <text class="action-title">{{actionTitle}}</text>
+      <view class="meta-row">
+        <text class="text-muted">执行时间</text>
+        <text class="meta-value">{{scheduledLabel}}</text>
+      </view>
+      <text class="text-muted">你为自己留了一个 {{estimatedMinutes}} 分钟的恢复动作，不用补进度，完成这一小步就够了。</text>
+    </view>
+    <button class="btn-primary" bindtap="onGoHome">返回首页</button>
+    <view class="not-today-link" bindtap="onGoFeedback">
+      <text class="text-muted">已经做完了，去填写反馈</text>
+    </view>
+  </block>
+
+  <!-- 只读：已经完成/取消/未完成 -->
+  <block wx:if="{{stage === 'readonly'}}">
+    <view class="card">
+      <text class="section-title" style="margin-top:0;">{{actionTitle}}</text>
+      <text class="text-muted">这条恢复动作已经处理完了。</text>
+    </view>
+    <button class="btn-primary" bindtap="onGoPlan">查看计划</button>
+  </block>
+</view>

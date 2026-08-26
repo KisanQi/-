@@ -1,0 +1,32 @@
+<view class="container" wx:if="{{!checking}}">
+  <view class="hero">
+    <text class="hero-title">续上</text>
+    <text class="hero-line">计划断了？</text>
+    <text class="hero-line">不用补进度，也不用从头重来。</text>
+    <text class="hero-line">我们先把下一步缩小到你现在能完成。</text>
+  </view>
+
+  <button class="btn-primary hero-btn" bindtap="onTapStart">我断了，帮我续上</button>
+
+  <view class="card" wx:if="{{lastRecovery}}" bindtap="onTapLastRecovery">
+    <text class="text-muted">上次恢复 · {{lastRecovery.timeLabel}}</text>
+    <view class="last-row">
+      <text class="last-title">{{lastRecovery.planTitle}} · {{lastRecovery.actionTitle}}</text>
+      <text class="tag">{{lastRecovery.statusLabel}}</text>
+    </view>
+  </view>
+
+  <view class="entry-row">
+    <view class="entry-item" bindtap="onTapPlans">
+      <text class="entry-title">我的计划</text>
+      <text class="text-muted" wx:if="{{waitingCount > 0}}">{{waitingCount}} 个等待续上</text>
+    </view>
+    <view class="entry-item" bindtap="onTapStrategies">
+      <text class="entry-title">我的有效方法</text>
+    </view>
+  </view>
+
+  <view class="footer-link" bindtap="onTapSettings">
+    <text class="text-muted">设置与隐私</text>
+  </view>
+</view>

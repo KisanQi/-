@@ -1,0 +1,20 @@
+<view class="container">
+  <text class="page-title">先照顾好自己</text>
+
+  <view class="card">
+    <text class="safety-line">你现在描述的情况，可能不只是普通的计划中断。</text>
+    <text class="safety-line">如果你正处于立即危险中，或已经准备伤害自己，请优先联系当地紧急服务（拨打 120 / 110），并尽快联系一位你信任、可以来到你身边的人。</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title" style="margin-top:0;">全国心理援助热线</text>
+    <text class="safety-line">国家卫生健康委统一心理援助热线，24 小时提供心理疏导与危机干预服务。</text>
+    <button class="btn-primary hotline-btn" bindtap="onCallHotline">拨打 12356</button>
+  </view>
+
+  <view class="card">
+    <text class="safety-line">"续上"不能替代专业医疗或危机支持，我们没有继续用"最小行动"来代替专业处理，因为这不是同一类问题。</text>
+  </view>
+
+  <button class="btn-secondary back-btn" bindtap="onBack">我现在安全，返回</button>
+</view>

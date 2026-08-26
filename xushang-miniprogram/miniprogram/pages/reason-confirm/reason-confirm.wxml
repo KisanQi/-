@@ -1,0 +1,30 @@
+<view class="container">
+  <text class="page-title">从你的描述看</text>
+  <text class="page-subtitle">这次中断可能主要来自：</text>
+
+  <view
+    wx:for="{{reasons}}"
+    wx:key="type"
+    class="option-item {{item.checked ? 'selected' : ''}}"
+    data-index="{{index}}"
+    bindtap="onToggleReason"
+  >
+    <view class="reason-row">
+      <text class="reason-check">{{item.checked ? '✓' : ''}}</text>
+      <text class="reason-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="add-reason-btn" bindtap="onAddReason">
+    <text>＋ 添加一个原因</text>
+  </view>
+
+  <text class="text-muted hint">这只是初步判断，你可以修改。</text>
+
+  <view class="action-area">
+    <button class="btn-primary" disabled="{{submitting}}" bindtap="onConfirm">确认，生成我的恢复动作</button>
+    <view class="skip-link" bindtap="onSkip">
+      <text class="text-muted">暂时不分析，直接给我下一步</text>
+    </view>
+  </view>
+</view>

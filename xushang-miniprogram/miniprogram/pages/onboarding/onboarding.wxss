@@ -1,0 +1,35 @@
+.intro {
+  padding: 48rpx 0 40rpx;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(60, 45, 20, 0.05);
+}
+
+.point-index {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #f6e9dc;
+  color: #b5703b;
+  font-weight: 700;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.point-text {
+  font-size: 30rpx;
+  color: #2c2416;
+}
+
+.start-btn {
+  margin-top: 56rpx;
+}

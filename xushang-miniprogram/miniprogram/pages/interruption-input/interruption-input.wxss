@@ -1,0 +1,10 @@
+.other-input {
+  margin-top: 16rpx;
+  min-height: auto;
+  padding: 16rpx 20rpx;
+}
+
+.submit-btn {
+  margin-top: 56rpx;
+  margin-bottom: 40rpx;
+}

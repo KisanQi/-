@@ -1,0 +1,21 @@
+.plan-card {
+  display: block;
+}
+
+.plan-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.plan-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2c2416;
+}
+
+.start-btn {
+  margin-top: 24rpx;
+  margin-bottom: 40rpx;
+}

@@ -1,0 +1,205 @@
+/**
+ * 全局样式：暖纸色调 + 低刺激。
+ * 有意不用红色/警示色表达"落后"，不用进度条/连击数字营造紧迫感。
+ */
+page {
+  background: #f5f1e8;
+  color: #3a3226;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+view, text, button, input, textarea, picker {
+  box-sizing: border-box;
+}
+
+.container {
+  padding: 32rpx;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #2c2416;
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: #8a7d68;
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2c2416;
+  margin: 32rpx 0 16rpx;
+}
+
+.text-muted {
+  color: #8a7d68;
+  font-size: 24rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(60, 45, 20, 0.06);
+}
+
+.divider {
+  height: 1rpx;
+  background: #ece4d3;
+  margin: 24rpx 0;
+}
+
+.btn-primary {
+  background: #b5703b;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  padding: 22rpx 0;
+  text-align: center;
+  border: none;
+  line-height: 1.4;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  background: #ddccb8;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #b5703b;
+  border: 2rpx solid #b5703b;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #8a7d68;
+  border: 2rpx solid #ddccb8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.btn-ghost::after {
+  border: none;
+}
+
+.btn-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-row .btn-secondary,
+.btn-row .btn-ghost {
+  flex: 1;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #b5703b;
+  background: #f6e9dc;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+  margin-right: 12rpx;
+}
+
+.tag-muted {
+  color: #8a7d68;
+  background: #ece4d3;
+}
+
+.option-item {
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #ece4d3;
+  background: #fff;
+  margin-bottom: 16rpx;
+}
+
+.option-item.selected {
+  border-color: #b5703b;
+  background: #fbf1e6;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #2c2416;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.textarea-box {
+  width: 100%;
+  min-height: 160rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 2rpx solid #ece4d3;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.picker-box {
+  background: #fff;
+  border: 2rpx solid #ece4d3;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  color: #2c2416;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.chip {
+  font-size: 26rpx;
+  color: #4a3f2e;
+  background: #fff;
+  border: 2rpx solid #ece4d3;
+  border-radius: 32rpx;
+  padding: 14rpx 28rpx;
+}
+
+.chip-selected {
+  background: #b5703b;
+  color: #fff;
+  border-color: #b5703b;
+}
+
+.empty-state {
+  text-align: center;
+  color: #8a7d68;
+  padding: 80rpx 40rpx;
+  font-size: 26rpx;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

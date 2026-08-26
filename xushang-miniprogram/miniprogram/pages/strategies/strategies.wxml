@@ -1,0 +1,33 @@
+<view class="container" wx:if="{{!loading}}">
+  <text class="page-title">我的有效方法</text>
+
+  <view wx:if="{{!hasEnoughData}}" class="empty-state">
+    <text>还需要更多恢复记录才能生成你的专属方法，继续使用几次"续上"吧。</text>
+  </view>
+
+  <block wx:if="{{hasEnoughData}}">
+    <block wx:if="{{effective.length}}">
+      <text class="section-title">对我通常有效</text>
+      <view wx:for="{{effective}}" wx:key="_id" class="card">
+        <text class="strategy-label">{{item.strategy_label}}</text>
+        <text class="text-muted">{{item.completionText}}</text>
+      </view>
+    </block>
+
+    <block wx:if="{{ineffective.length}}">
+      <text class="section-title">对我通常无效</text>
+      <view wx:for="{{ineffective}}" wx:key="_id" class="card">
+        <text class="strategy-label">{{item.strategy_label}}</text>
+        <text class="text-muted">{{item.completionText}}</text>
+      </view>
+    </block>
+
+    <block wx:if="{{unclear.length}}">
+      <text class="section-title">尚未确定</text>
+      <view wx:for="{{unclear}}" wx:key="_id" class="card">
+        <text class="strategy-label">{{item.strategy_label}}</text>
+        <text class="text-muted">目前 {{item.usage_count}} 次记录中，暂时需要更多数据。</text>
+      </view>
+    </block>
+  </block>
+</view>

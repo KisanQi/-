@@ -1,0 +1,44 @@
+<view class="container" wx:if="{{!loading}}">
+
+  <block wx:if="{{stage === 'ask'}}">
+    <text class="page-title">这次恢复动作进行得怎么样？</text>
+    <text class="page-subtitle">{{actionTitle}}</text>
+
+    <view
+      wx:for="{{completionOptions}}"
+      wx:key="value"
+      class="option-item {{selectedCompletion === item.value ? 'selected' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onSelectCompletion"
+    >{{item.label}}</view>
+
+    <block wx:if="{{needHelpfulness}}">
+      <text class="section-title">这个动作对你有帮助吗？</text>
+      <view
+        wx:for="{{helpfulnessOptions}}"
+        wx:key="value"
+        class="option-item {{selectedHelpfulness === item.value ? 'selected' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onSelectHelpfulness"
+      >{{item.label}}</view>
+    </block>
+
+    <button
+      class="btn-primary submit-btn"
+      disabled="{{!selectedCompletion || (needHelpfulness && !selectedHelpfulness) || submitting}}"
+      bindtap="onSubmit"
+    >提交反馈</button>
+  </block>
+
+  <block wx:if="{{stage === 'done'}}">
+    <view class="card">
+      <text class="response-text">{{responseText}}</text>
+    </view>
+
+    <button wx:if="{{canRetrySmaller}}" class="btn-primary" disabled="{{retrying}}" bindtap="onRetrySmaller">试试更小的版本</button>
+    <view class="btn-row" style="margin-top: 24rpx;">
+      <button class="btn-secondary" bindtap="onGoPlan">查看计划</button>
+      <button class="btn-ghost" bindtap="onGoHome">返回首页</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="intro">
+    <text class="page-title">在开始之前</text>
+    <text class="page-subtitle">只需要 10 秒钟</text>
+  </view>
+
+  <view class="point">
+    <text class="point-index">1</text>
+    <text class="point-text">中断很正常。</text>
+  </view>
+  <view class="point">
+    <text class="point-index">2</text>
+    <text class="point-text">我们不会让你补进度。</text>
+  </view>
+  <view class="point">
+    <text class="point-index">3</text>
+    <text class="point-text">每次只帮你完成一个最小动作。</text>
+  </view>
+
+  <button class="btn-primary start-btn" bindtap="onStart">我知道了，开始</button>
+</view>

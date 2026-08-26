@@ -1,0 +1,7 @@
+.strategy-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c2416;
+  margin-bottom: 8rpx;
+}

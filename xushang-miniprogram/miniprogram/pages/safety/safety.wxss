@@ -1,0 +1,16 @@
+.safety-line {
+  display: block;
+  font-size: 28rpx;
+  color: #2c2416;
+  line-height: 1.8;
+  margin-bottom: 12rpx;
+}
+
+.hotline-btn {
+  margin-top: 16rpx;
+}
+
+.back-btn {
+  margin-top: 24rpx;
+  margin-bottom: 40rpx;
+}

@@ -1,0 +1,27 @@
+<view class="container">
+  <text class="page-title">设置与隐私</text>
+
+  <view class="card">
+    <text class="form-label">昵称</text>
+    <input class="picker-box nickname-input" placeholder="给自己起个名字（选填）" value="{{nickname}}" bindinput="onNicknameInput" bindblur="onSaveNickname" />
+  </view>
+
+  <text class="section-title">数据与隐私</text>
+  <view class="card">
+    <text class="privacy-line">你的记录只用于生成属于你自己的恢复建议，不会公开给其他用户，也不会用于广告投放。</text>
+    <view class="divider"></view>
+    <view class="setting-row" bindtap="onExport">
+      <text>导出我的数据</text>
+      <text class="text-muted">{{exporting ? '整理中…' : '＞'}}</text>
+    </view>
+  </view>
+
+  <text class="section-title">提醒说明</text>
+  <view class="card">
+    <text class="privacy-line">微信小程序不能持续推送消息。安排恢复动作时，如果你同意"订阅消息"授权，我们会在到点时发送一次提醒，事后再问一次进行得怎么样，仅此两次，不会持续骚扰你。</text>
+  </view>
+
+  <view class="danger-zone">
+    <button class="btn-ghost danger-btn" disabled="{{deleting}}" bindtap="onDeleteAll">注销并删除全部数据</button>
+  </view>
+</view>

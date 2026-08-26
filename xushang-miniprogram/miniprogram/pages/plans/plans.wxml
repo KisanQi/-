@@ -1,0 +1,26 @@
+<view class="container" wx:if="{{!loading}}">
+  <text class="page-title">我的计划</text>
+
+  <view wx:if="{{plans.length === 0}}" class="empty-state">
+    <text>还没有计划。计划会在你第一次点击"我断了，帮我续上"时自动创建。</text>
+  </view>
+
+  <view
+    wx:for="{{plans}}"
+    wx:key="_id"
+    class="card plan-card"
+    data-id="{{item._id}}"
+    bindtap="onTapPlan"
+  >
+    <view class="plan-row">
+      <text class="plan-title">{{item.title}}</text>
+      <text class="tag {{item.needsRecovery ? '' : 'tag-muted'}}">{{item.statusLabel}}</text>
+    </view>
+    <view class="plan-row">
+      <text class="text-muted">{{item.categoryLabel}} · 中断 {{item.interruption_count}} 次 · 恢复 {{item.recovery_count}} 次</text>
+    </view>
+    <text class="text-muted">最近更新 {{item.updatedLabel}}</text>
+  </view>
+
+  <button class="btn-primary start-btn" bindtap="onStart">我断了，帮我续上</button>
+</view>

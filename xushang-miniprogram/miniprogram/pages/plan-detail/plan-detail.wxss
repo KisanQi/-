@@ -1,0 +1,48 @@
+.tag-row {
+  margin: 12rpx 0 24rpx;
+}
+
+.stat-card {
+  display: flex;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #b5703b;
+  margin-bottom: 4rpx;
+}
+
+.action-buttons {
+  margin-bottom: 8rpx;
+}
+
+.action-buttons .btn-primary {
+  margin-bottom: 20rpx;
+}
+
+.timeline-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #ece4d3;
+}
+
+.timeline-time {
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.timeline-text {
+  font-size: 27rpx;
+  color: #2c2416;
+}
+
+.delete-link {
+  text-align: center;
+  padding: 48rpx 0 24rpx;
+}
